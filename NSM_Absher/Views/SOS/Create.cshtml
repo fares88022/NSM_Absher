@@ -1,0 +1,51 @@
+@model NSM_Absher.Entities.SOSRequest
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+
+@{
+    ViewData["Title"] = Localizer["Create SOS"];
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-danger shadow">
+                <div class="card-header bg-danger text-white text-center">
+                    <h2 class="mb-0">@Localizer["EMERGENCY SOS"]</h2>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+                        <div class="mb-3">
+                            <label class="control-label mb-2">@Localizer["Location"]</label>
+                            <div id="map" style="height: 300px;" class="rounded border mb-2"></div>
+                             <p class="text-muted small">@Localizer["Drag the marker to adjust your location if needed."]</p>
+                        </div>
+
+                         <input type="hidden" asp-for="Latitude" id="Latitude" />
+                         <input type="hidden" asp-for="Longitude" id="Longitude" />
+
+                        <div class="mb-3">
+                            <label asp-for="Type" class="form-label fw-bold">@Localizer["Emergency Type"]</label>
+                            <select asp-for="Type" class="form-select form-select-lg" asp-items="Html.GetEnumSelectList<NSM_Absher.Entities.EmergencyType>()"></select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Notes" class="form-label">@Localizer["Notes (Optional)"]</label>
+                            <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+                        </div>
+
+                        <div class="d-grid">
+                            <button id="sosSubmitBtn" type="submit" class="btn btn-danger btn-lg py-3">
+                                <strong>@Localizer["SEND DISTRESS SIGNAL"]</strong>
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <partial name="_MapPickerScripts" view-data='@new ViewDataDictionary(ViewData) { { "MapElementId", "map" }, { "LatElementId", "Latitude" }, { "LngElementId", "Longitude" }, { "UseGeolocation", true } }' />
+}

@@ -1,0 +1,75 @@
+@model IEnumerable<NSM_Absher.Entities.SOSRequest>
+@using NSM_Absher.Entities
+
+@{
+    ViewData["Title"] = "Operator Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml"; // Or a specific admin layout
+}
+
+<div class="container-fluid">
+    <h1 class="my-3">Operator Dashboard <span class="badge bg-danger" id="live-indicator">LIVE</span></h1>
+    
+    <div class="table-responsive">
+        <table class="table table-striped table-hover" id="requestsTable">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Time</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Location</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr id="row-@item.Id">
+                        <td>@item.Id</td>
+                        <td>@item.CreatedAt.ToLocalTime().ToString("HH:mm:ss")</td>
+                        <td><span class="badge bg-warning text-dark">@item.Type</span></td>
+                        <td>@item.Status</td>
+                        <td>
+                            <a href="#" class="btn btn-sm btn-outline-primary" onclick="window.open('https://maps.google.com/?q=@item.Latitude,@item.Longitude')">
+                                View Map
+                            </a>
+                        </td>
+                        <td>
+                            <form asp-action="UpdateStatus" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@item.Id" />
+                                <button type="submit" name="status" value="@SOSStatus.Accepted" class="btn btn-sm btn-info">Accept</button>
+                                <button type="submit" name="status" value="@SOSStatus.EnRoute" class="btn btn-sm btn-primary">EnRoute</button>
+                                <button type="submit" name="status" value="@SOSStatus.Closed" class="btn btn-sm btn-success">Close</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var connection = new signalR.HubConnectionBuilder().withUrl("/safetyHub").build();
+
+        connection.on("ReceiveNewRequest", function (request) {
+            // Simple logic: Reload page or append row (Reloading for brevity in demo)
+            location.reload(); 
+            // In a real app, you'd prepend a row dynamically:
+            // var table = document.getElementById("requestsTable").getElementsByTagName('tbody')[0];
+            // var row = table.insertRow(0);
+            // row.className = "table-danger"; // Highlight
+            // ... cells ...
+            // playSound();
+        });
+
+        connection.on("RequestUpdated", function (request) {
+            location.reload();
+        });
+
+        connection.start().then(function () {
+            connection.invoke("JoinOperatorGroup");
+        });
+    </script>
+}

@@ -1,0 +1,36 @@
+@model IEnumerable<NSM_Absher.Entities.SafetyAlert>
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+@using System.Globalization
+
+@{
+    ViewData["Title"] = Localizer["Alerts"];
+    var isAr = CultureInfo.CurrentUICulture.Name.StartsWith("ar");
+}
+
+<h1 class="mb-4">@Localizer["Safety Alerts"]</h1>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-6 mb-3">
+            <div class="card border-start border-4 @GetSeverityClass(item.Severity)">
+                <div class="card-body">
+                    <h5 class="card-title">@(isAr ? item.TitleAr : item.TitleEn)</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">@item.Type - @item.Severity</h6>
+                    <p class="card-text">@(isAr ? item.DescriptionAr : item.DescriptionEn)</p>
+                    <small class="text-muted">@item.CreatedAt.ToLocalTime()</small>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@functions {
+    string GetSeverityClass(NSM_Absher.Entities.AlertSeverity s) {
+        return s switch {
+            NSM_Absher.Entities.AlertSeverity.Critical => "border-danger",
+            NSM_Absher.Entities.AlertSeverity.High => "border-warning",
+            _ => "border-info"
+        };
+    }
+}

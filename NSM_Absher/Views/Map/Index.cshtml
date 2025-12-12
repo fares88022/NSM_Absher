@@ -1,0 +1,51 @@
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+@{
+    ViewData["Title"] = Localizer["Map"];
+}
+
+<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div id="map" style="height: 600px; width: 100%;"></div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Default to Riyadh
+        var map = L.map('map').setView([24.7136, 46.6753], 12);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Fetch Nearby Locations
+        $.get('/Map/GetNearbyLocations?lat=24.7136&lng=46.6753', function(data) {
+            
+            // Add Stations
+            data.stations.forEach(s => {
+                L.marker([s.latitude, s.longitude]).addTo(map)
+                    .bindPopup(`<b>${s.nameAr}</b><br>${s.phone}`);
+            });
+
+            // Add Hospitals
+            data.hospitals.forEach(h => {
+                var icon = L.icon({ iconUrl: 'https://cdn-icons-png.flaticon.com/512/33/33777.png', iconSize: [32, 32] });
+                L.marker([h.latitude, h.longitude], {icon: icon}).addTo(map)
+                     .bindPopup(`<b>${h.nameAr}</b><br>${h.phone}`);
+            });
+
+             // Add Patrols
+            data.units.forEach(u => {
+                var color = u.status === 0 ? 'green' : 'red';
+                 // Simple circle for patrol
+                 L.circleMarker([u.currentLatitude, u.currentLongitude], { color: color })
+                    .addTo(map)
+                    .bindPopup(`<b>Patrol ${u.code}</b><br>${u.status}`);
+            });
+        });
+    </script>
+}

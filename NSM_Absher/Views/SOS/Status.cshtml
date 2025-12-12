@@ -1,0 +1,52 @@
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+@{
+    ViewData["Title"] = Localizer["SOS Status"];
+    int requestId = ViewBag.RequestId != null ? (int)ViewBag.RequestId : 0;
+}
+
+<div class="container mt-5 text-center">
+    <div class="display-1 text-warning mb-4">
+        <i class="bi bi-broadcast"></i>
+    </div>
+    <h2>@Localizer["SOS Sent Successfully"]</h2>
+    <p class="lead">@Localizer["Your request ID is"]: <strong>#@requestId</strong></p>
+    
+    <div class="card mt-4 mx-auto" style="max-width: 500px">
+        <div class="card-body">
+            <h4 class="card-title">@Localizer["Current Status"]</h4>
+            <div id="statusBadge" class="badge bg-secondary fs-4 p-3 mt-2">
+                @Localizer["Pending..."]
+            </div>
+            <p class="mt-3 text-muted">@Localizer["Waiting for operator response..."]</p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var connection = new signalR.HubConnectionBuilder().withUrl("/safetyHub").build();
+        var requestId = @requestId;
+
+        connection.on("ReceiveStatusUpdate", function (status) {
+            var badge = document.getElementById("statusBadge");
+            badge.innerText = status;
+            
+            if(status === "Accepted") {
+                badge.className = "badge bg-primary fs-4 p-3 mt-2";
+            } else if (status === "EnRoute") {
+                badge.className = "badge bg-warning fs-4 p-3 mt-2";
+            } else if (status === "Closed") {
+                badge.className = "badge bg-success fs-4 p-3 mt-2";
+            }
+        });
+
+        connection.start().then(function () {
+            // Join specific group
+            connection.invoke("JoinRequestGroup", requestId).catch(function (err) {
+                return console.error(err.toString());
+            });
+        }).catch(function (err) {
+            return console.error(err.toString());
+        });
+    </script>
+}

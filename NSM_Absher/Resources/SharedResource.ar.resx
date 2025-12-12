@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="National Safety Map" xml:space="preserve">
+    <value>خريطة السلامة الوطنية</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>الرئيسية</value>
+  </data>
+  <data name="Map" xml:space="preserve">
+    <value>الخريطة</value>
+  </data>
+  <data name="SOS" xml:space="preserve">
+    <value>استغاثة</value>
+  </data>
+  <data name="Alerts" xml:space="preserve">
+    <value>التنبيهات</value>
+  </data>
+  <data name="Admin Panel" xml:space="preserve">
+    <value>لوحة التحكم</value>
+  </data>
+  <data name="Operator Dashboard" xml:space="preserve">
+    <value>لوحة العمليات</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="Submit SOS" xml:space="preserve">
+    <value>إرسال استغاثة</value>
+  </data>
+  <data name="Login" xml:space="preserve">
+    <value>تـسـجـيـل الـدخـول</value>
+  </data>
+   <data name="Logout" xml:space="preserve">
+    <value>تـسـجـيـل الـخـروج</value>
+  </data>
+</root>

@@ -1,0 +1,36 @@
+@model IEnumerable<NSM_Absher.Entities.PoliceStation>
+
+@{
+    ViewData["Title"] = "Manage Police Stations";
+}
+
+<h1>Police Stations</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name (Ar)</th>
+            <th>Name (En)</th>
+            <th>Region</th>
+            <th>Phone</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.NameAr</td>
+            <td>@item.NameEn</td>
+            <td>@item.Region</td>
+            <td>@item.Phone</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

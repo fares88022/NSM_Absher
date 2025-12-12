@@ -1,0 +1,94 @@
+@model dynamic
+
+@{
+    // Expects ViewData/Model properties:
+    // MapElementId (default "map")
+    // LatElementId (default "Latitude")
+    // LngElementId (default "Longitude")
+    // IsReadOnly (default false)
+    // UseGeolocation (default false)
+    
+    var mapId = ViewData["MapElementId"] as string ?? "map";
+    var latId = ViewData["LatElementId"] as string ?? "Latitude";
+    var lngId = ViewData["LngElementId"] as string ?? "Longitude";
+    var isReadOnly = ViewData["IsReadOnly"] as bool? ?? false;
+    var useGeolocation = ViewData["UseGeolocation"] as bool? ?? false;
+}
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var mapId = '@mapId';
+        var latInput = document.getElementById('@latId');
+        var lngInput = document.getElementById('@lngId');
+        var isReadOnly = @isReadOnly.ToString().ToLower();
+        var useGeolocation = @useGeolocation.ToString().ToLower();
+
+        // Default: Riyadh
+        var defaultLat = 24.7136;
+        var defaultLng = 46.6753;
+        var zoomLevel = 13;
+
+        var map = L.map(mapId).setView([defaultLat, defaultLng], zoomLevel);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        var marker;
+
+        function updateMarker(lat, lng) {
+            if (marker) {
+                marker.setLatLng([lat, lng]);
+            } else {
+                marker = L.marker([lat, lng], { draggable: !isReadOnly }).addTo(map);
+                if (!isReadOnly) {
+                    marker.on('dragend', function (e) {
+                        var position = marker.getLatLng();
+                        updateInputs(position.lat, position.lng);
+                    });
+                }
+            }
+            if (!isReadOnly) {
+                updateInputs(lat, lng);
+            }
+        }
+
+        function updateInputs(lat, lng) {
+            if (latInput) latInput.value = lat.toFixed(6); // Force dot format via JS string
+            if (lngInput) lngInput.value = lng.toFixed(6);
+            
+            // If there's a display element for coordinates
+            var display = document.getElementById('coords-display');
+            if (display) {
+                display.innerText = lat.toFixed(6) + ", " + lng.toFixed(6);
+            }
+        }
+
+        // Initialize from inputs if values exist
+        if (latInput && lngInput && latInput.value && lngInput.value) {
+            var lat = parseFloat(latInput.value);
+            var lng = parseFloat(lngInput.value);
+            if (!isNaN(lat) && !isNaN(lng)) {
+                updateMarker(lat, lng);
+                map.setView([lat, lng], zoomLevel);
+            }
+        } else if (useGeolocation && "geolocation" in navigator) {
+            navigator.geolocation.getCurrentPosition(function (position) {
+                var lat = position.coords.latitude;
+                var lng = position.coords.longitude;
+                updateMarker(lat, lng);
+                map.setView([lat, lng], 15);
+            }, function (error) {
+                console.warn("Geolocation failed or denied:", error);
+                // Fallback to default or just keep map at default
+            });
+        }
+
+        // Click to place/move marker
+        if (!isReadOnly) {
+            map.on('click', function (e) {
+                updateMarker(e.latlng.lat, e.latlng.lng);
+            });
+        }
+    });
+</script>

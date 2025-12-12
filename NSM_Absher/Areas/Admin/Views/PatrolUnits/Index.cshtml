@@ -1,0 +1,12 @@
+@model IEnumerable<NSM_Absher.Entities.PatrolUnit>
+@{ ViewData["Title"] = "Patrol Units"; }
+<h1>Patrol Units</h1>
+<p><a asp-action="Create" class="btn btn-primary">Create New</a></p>
+<table class="table">
+    <thead><tr><th>Code</th><th>Driver</th><th>Status</th><th>Region</th></tr></thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr><td>@item.Code</td><td>@item.DriverName</td><td>@item.Status</td><td>@item.Region</td></tr>
+}
+    </tbody>
+</table>

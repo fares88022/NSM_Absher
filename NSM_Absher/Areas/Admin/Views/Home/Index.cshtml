@@ -1,0 +1,37 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="test-container">
+    <h1 class="mb-4">Admin Control Panel</h1>
+    
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 border-primary">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Police Stations</h5>
+                    <p class="card-text">Manage police station locations and details.</p>
+                    <a asp-controller="PoliceStations" asp-action="Index" class="btn btn-primary">Manage Stations</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 border-success">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Hospitals</h5>
+                    <p class="card-text">Manage emergency medical centers.</p>
+                    <a asp-controller="Hospitals" asp-action="Index" class="btn btn-success">Manage Hospitals</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 border-warning">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Patrol Units</h5>
+                    <p class="card-text">Manage active patrol units and drivers.</p>
+                    <a asp-controller="PatrolUnits" asp-action="Index" class="btn btn-warning">Manage Units</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

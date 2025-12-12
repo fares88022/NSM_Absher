@@ -1,0 +1,115 @@
+﻿@{
+    ViewData["Title"] = "National Safety Map";
+}
+
+<div class="hero-grid">
+    <!-- Hero Text Content -->
+    <div class="hero-content">
+        <div class="hero-pill">
+            <div class="hero-pill-dot"></div>
+            <span>فكرة مطروحة لهكاثون أبشر – تحسين تجربة الأمان</span>
+        </div>
+
+        <h1 class="hero-title">خريطة السلامة الوطنية<br>طبقة الأمان الذكي داخل أبشر</h1>
+        
+        <p class="text-sub mb-4">
+            خدمة مبتكرة تقترح دمج خريطة تفاعلية ذكية في تطبيق أبشر، تعرض أقرب المراكز الأمنية والصحية، 
+            وتوفر تنبيهات لحظية للمخاطر، مع زر استغاثة (SOS) لرفع سرعة الاستجابة للحالات الطارئة.
+        </p>
+
+        <div class="hero-badges">
+            <span class="badge-custom">🚨 استجابة أسرع</span>
+            <span class="badge-custom">📍 تتبع مباشر</span>
+            <span class="badge-custom">🛡️ أمان استباقي</span>
+            <span class="badge-custom">📱 واجهة سهلة</span>
+        </div>
+
+        <div class="d-flex gap-3 mt-4">
+            <a href="#details" class="btn btn-dark rounded-pill px-4 py-2">تفاصيل الفكرة</a>
+            <button class="btn btn-outline-secondary rounded-pill px-4 py-2" type="button" data-bs-toggle="collapse" data-bs-target="#mvpDetails">
+                 مكونات الـ MVP
+            </button>
+        </div>
+
+        <!-- MVP Collapsible Panel -->
+        <div class="collapse mt-4" id="mvpDetails">
+            <div class="card card-body bg-light border-0 small">
+                <h6 class="fw-bold text-dark">روابط النموذج الأولي (MVP):</h6>
+                <div class="d-flex flex-wrap gap-2 mt-2">
+                    <a asp-controller="Map" asp-action="Index" class="btn btn-sm btn-white border shadow-sm">🗺️ الخريطة الحية</a>
+                    <a asp-controller="Alerts" asp-action="Index" class="btn btn-sm btn-white border shadow-sm">⚠️ التنبيهات</a>
+                    <a asp-controller="SOS" asp-action="Create" class="btn btn-sm btn-danger text-white shadow-sm">🆘 زر الاستغاثة</a>
+                    <a href="/Operator/Dashboard" class="btn btn-sm btn-white border shadow-sm">👨‍💻 المشغّل</a>
+                    <a asp-area="Admin" asp-controller="Home" asp-action="Index" class="btn btn-sm btn-white border shadow-sm">⚙️ المشرف</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Visual Content (Map Sim) -->
+    <div class="hero-visual">
+         <div class="visual-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <small class="fw-bold text-muted">معاينة حية</small>
+                <span class="badge bg-success bg-opacity-10 text-success">Active</span>
+            </div>
+            
+            <div class="map-simulation">
+                <!-- Simulated Points -->
+                <div class="sim-point user" style="top: 50%; left: 50%;" title="أنت هنا"></div>
+                <div class="sim-point police" style="top: 20%; left: 30%; background:#008067" title="مركز شرطة"></div>
+                <div class="sim-point hospital" style="top: 70%; left: 80%; background:#dc3545" title="مستشفى"></div>
+                
+                <!-- Decorative Path -->
+                <svg style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;">
+                    <path d="M150,150 Q200,200 240,210" stroke="#3b82f6" stroke-width="2" stroke-dasharray="5,5" fill="none" opacity="0.5"/>
+                </svg>
+            </div>
+
+            <div class="mt-3 d-flex justify-content-between align-items-center small text-muted">
+                <div>
+                     <span class="text-danger fw-bold">● SOS</span> جاهز
+                </div>
+                <div>2 كم أقرب دورية</div>
+            </div>
+         </div>
+    </div>
+</div>
+
+<div id="details" class="section-box">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="section-header">
+                <h3>المشكلة الحالية</h3>
+            </div>
+            <p class="text-sub">
+                رغم التطور الرقمي، يفتقر المستخدم لوجهة موحدة داخل التطبيقات الرسمية تخبره "أين يذهب في الطوارئ؟" أو تنبهه أن "المنطقة القادمة بها حادث". الاعتماد على تطبيقات الخرائط العامة قد لا يكون دقيقًا أو مرتبطًا بالجهات الأمنية مباشرة.
+            </p>
+        </div>
+        <div class="col-md-6">
+            <div class="section-header">
+                <h3>الحل: خريطة السلامة</h3>
+            </div>
+            <ul class="list-unstyled text-sub">
+                <li class="mb-2">✅ <strong>تكامل:</strong> طبقة بيانات أمنية فوق خرائط تفاعلية.</li>
+                <li class="mb-2">✅ <strong>سرعة:</strong> زر واحد يرسل الموقع ونوع الحالة (حريق، حادث، خطر) للعمليات.</li>
+                <li class="mb-2">✅ <strong>وعي:</strong> تنبيهات جغرافية (Geofencing) حول المناطق الخطرة.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="section-box bg-absher-light border border-success border-opacity-10">
+    <div class="text-center">
+        <h4 class="mb-3 text-absher fw-bold">رحلة المستخدم المتوقعة</h4>
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+            <div class="badge bg-white text-dark border p-2 shadow-sm">1. فتح التطبيق</div>
+            <span>➡️</span>
+            <div class="badge bg-white text-dark border p-2 shadow-sm">2. رؤية الخريطة والمخاطر</div>
+            <span>➡️</span>
+            <div class="badge bg-danger text-white border p-2 shadow-sm">3. ضغط SOS عند الحاجة</div>
+            <span>➡️</span>
+            <div class="badge bg-white text-dark border p-2 shadow-sm">4. وصول الدعم</div>
+        </div>
+    </div>
+</div>

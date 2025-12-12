@@ -1,0 +1,82 @@
+@model NSM_Absher.Entities.SafetyAlert
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+
+@{
+    ViewData["Title"] = Localizer["Create Safety Alert"];
+}
+
+<h1>@Localizer["Create Safety Alert"]</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <div class="mb-3">
+                <label asp-for="TitleAr" class="control-label"></label>
+                <input asp-for="TitleAr" class="form-control" />
+                <span asp-validation-for="TitleAr" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="TitleEn" class="control-label"></label>
+                <input asp-for="TitleEn" class="form-control" />
+                <span asp-validation-for="TitleEn" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DescriptionAr" class="control-label"></label>
+                <textarea asp-for="DescriptionAr" class="form-control"></textarea>
+                <span asp-validation-for="DescriptionAr" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="DescriptionEn" class="control-label"></label>
+                 <textarea asp-for="DescriptionEn" class="form-control"></textarea>
+                <span asp-validation-for="DescriptionEn" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Type" class="control-label"></label>
+                <select asp-for="Type" class="form-select" asp-items="Html.GetEnumSelectList<NSM_Absher.Entities.AlertType>()"></select>
+                <span asp-validation-for="Type" class="text-danger"></span>
+            </div>
+
+             <div class="mb-3">
+                <label asp-for="Severity" class="control-label"></label>
+                <select asp-for="Severity" class="form-select" asp-items="Html.GetEnumSelectList<NSM_Absher.Entities.AlertSeverity>()"></select>
+                <span asp-validation-for="Severity" class="text-danger"></span>
+            </div>
+
+             <div class="mb-3">
+                <label class="control-label">@Localizer["Location"]</label>
+                <div id="map" style="height: 400px;" class="rounded border"></div>
+                <div class="mt-2 text-muted"> <small id="coords-display"></small> </div>
+            </div>
+
+            <input type="hidden" asp-for="Latitude" id="Latitude" />
+            <input type="hidden" asp-for="Longitude" id="Longitude" />
+            
+            <div class="form-group mb-3">
+                <div class="form-check">
+                    <input class="form-check-input" asp-for="IsActive" />
+                    <label class="form-check-label" asp-for="IsActive">
+                        @Html.DisplayNameFor(model => model.IsActive)
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="@Localizer["Create"]" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">@Localizer["Back to List"]</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <partial name="_MapPickerScripts" view-data='@new ViewDataDictionary(ViewData) { { "MapElementId", "map" }, { "LatElementId", "Latitude" }, { "LngElementId", "Longitude" } }' />
+}
