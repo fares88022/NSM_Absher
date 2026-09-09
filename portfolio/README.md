@@ -37,6 +37,36 @@ to change the site — no component needs to be modified.
    `robots.txt`, OpenGraph metadata and the JSON-LD Person schema. Point it at
    the real domain.
 
+## Deploying
+
+The site is a normal Next.js app by default and a plain static export when asked,
+so it fits either kind of host.
+
+### Vercel — keeps the repository private
+
+Import the repository at [vercel.com/new](https://vercel.com/new). Everything is
+detected automatically; no settings need changing. Works on the free plan with a
+private repository, and redeploys on every push to `main`.
+
+### GitHub Pages — repository must be public on the free plan
+
+`.github/workflows/deploy-pages.yml` builds a static export and publishes it.
+Enable it once under **Settings → Pages → Build and deployment → Source:
+"GitHub Actions"**, then push to `main`. The site lands at
+`https://<user>.github.io/<repo>`.
+
+GitHub Pages only serves a private repository on a paid plan, so on the free
+tier the repository has to be public first.
+
+### Building the static export locally
+
+```
+STATIC_EXPORT=true BASE_PATH=/faris-portfolio npm run build   # -> out/
+```
+
+`BASE_PATH` is the sub-path the site is served from, and is needed only for a
+GitHub project page. Drop it when serving from a domain root.
+
 ## Structure
 
 ```

@@ -3,6 +3,9 @@ import type { MetadataRoute } from "next";
 import { projects } from "@/data/projects";
 import { profile } from "@/data/profile";
 
+// Generated once at build time so the route also works under `output: "export"`.
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const base = profile.siteUrl;
