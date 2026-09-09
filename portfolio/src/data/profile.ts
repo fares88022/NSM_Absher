@@ -4,8 +4,8 @@
  * Everything visitor-facing about Faris lives here so the site can be updated
  * without touching a single UI component.
  *
- * NOTE ON LINKS: `github` and `linkedin` below are PLACEHOLDERS pointing at the
- * platform root. Replace them with the real profile URLs before deploying.
+ * NOTE ON LINKS: `linkedin` below is still a PLACEHOLDER pointing at the
+ * platform root. Replace it with the real profile URL before deploying.
  * Any social entry whose `url` is `null` is hidden everywhere on the site, so
  * nothing is ever rendered as a broken or invented link.
  */
@@ -64,8 +64,7 @@ export const profile = {
     {
       id: "github",
       label: "GitHub",
-      // PLACEHOLDER — replace with the real profile URL, or set to null to hide.
-      url: "https://github.com/",
+      url: "https://github.com/fares88022",
     },
     {
       id: "linkedin",

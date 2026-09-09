@@ -25,10 +25,10 @@ to change the site — no component needs to be modified.
 
 ### Before deploying
 
-1. **Social links.** `profile.socials` in `src/data/profile.ts` currently holds
-   placeholder URLs for GitHub and LinkedIn (they point at the platform root).
-   Replace them with the real profile URLs. Setting an entry's `url` to `null`
-   hides that link everywhere on the site.
+1. **Social links.** `profile.socials` in `src/data/profile.ts` still holds a
+   placeholder URL for LinkedIn (it points at the platform root). Replace it
+   with the real profile URL. Setting an entry's `url` to `null` hides that
+   link everywhere on the site.
 2. **Resume.** `profile.resumeUrl` is `null`, so no Resume link is rendered. Drop
    a PDF in `public/` and set it to e.g. `"/resume.pdf"` to show the link. Note
    the CV this site was written from contains a phone number, which is
