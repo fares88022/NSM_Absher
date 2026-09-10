@@ -12,7 +12,7 @@ export function Exploration() {
       className="bg-surface/30"
     >
       <SectionHeading
-        index="06"
+        index="07"
         label="Current exploration"
         title="Currently exploring"
         description="Open threads rather than finished work — the things taking up the evenings right now."

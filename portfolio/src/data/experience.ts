@@ -1,33 +1,78 @@
 /**
  * Experience, education and certifications.
  *
- * Every entry here is taken directly from Faris's CV. Nothing is invented —
- * no metrics, no fabricated employers, no embellished dates. Edit this file to
- * update the timeline; no UI change is required.
+ * CONTENT INTEGRITY: employers, titles and dates here are either taken from
+ * Faris's CV or explicitly supplied. Nothing is inferred beyond one thing —
+ * the Senior Programmer role, which the CV recorded as open-ended, is closed
+ * at 2026 because the current position begins in February 2026.
+ *
+ * The current position's employer has not been supplied, so `company` is
+ * omitted rather than guessed; the timeline renders the role without it.
  */
 
 export type Role = {
   id: string;
   title: string;
-  company: string;
+  company?: string;
+  /** Organization context for the systems delivered, where supplied. */
+  context?: string;
   period: string;
+  phase: string;
   track: string;
   summary: string;
   highlights: string[];
   focus: string[];
+  /** Named systems worked on during the role, for the current position. */
+  systems?: string[];
   current?: boolean;
 };
 
 export const roles: Role[] = [
   {
+    id: "application-web-development-specialist",
+    title: "Application & Web Development Specialist",
+    period: "February 2026 — Present",
+    phase: "Telecom Technology",
+    track: "Enterprise Applications · Telecom · Integration",
+    current: true,
+    summary:
+      "Application and web development across telecom platforms — activation, SIM and eSIM workflows, subscriber management, and the APIs and integrations connecting them to internal and external systems.",
+    highlights: [
+      "Develop backend APIs and enterprise applications supporting telecom activation and subscriber workflows.",
+      "Build and troubleshoot integrations with external platforms, including delivery services, AAA interfaces and vendor systems.",
+      "Translate supplied regulatory and operational requirements into concrete application and integration changes.",
+      "Implement authentication for internal platforms, including directory-backed sign-in and multi-factor flows.",
+      "Deploy applications and support them in production, investigating issues across application, integration and infrastructure layers.",
+      "Contribute to solution design, working through how a requirement lands across the systems it touches.",
+    ],
+    focus: [
+      "Enterprise Applications",
+      "Telecom Platforms",
+      ".NET Development",
+      "API Development",
+      "System Integration",
+      "Automation",
+      "Solution Design",
+      "Deployment & Production Support",
+    ],
+    systems: [
+      "Activation Platform",
+      "Subscriber Management",
+      "Attendance Platform",
+      "AAA Integration",
+      "Delivery Integration",
+      "SIM/eSIM",
+    ],
+  },
+  {
     id: "senior-programmer",
     title: "Senior Programmer",
     company: "Integrated Solutions for Business",
-    period: "2024 — Present",
-    track: "Enterprise & Telecom Engineering",
-    current: true,
+    period: "2024 — 2026",
+    phase: "Healthcare Technology",
+    track: "Enterprise Applications · Workflow Automation",
     summary:
-      "Leading design, development and deployment of large-scale ASP.NET applications, with an increasing focus on API integrations, enterprise and telecom workflows, and production issue investigation.",
+      "Leading design, development and deployment of large-scale ASP.NET applications, alongside enterprise portals, external integrations and workflow automation built around real organizational processes.",
     highlights: [
       "Lead the design, development and deployment of large-scale ASP.NET web applications, with attention to performance and security.",
       "Own the full software development lifecycle — requirements gathering and analysis through implementation and support.",
@@ -36,18 +81,16 @@ export const roles: Role[] = [
       "Drive the integration of new technologies and frameworks into existing systems to improve scalability and efficiency.",
       "Troubleshoot complex technical issues and implement solutions that keep systems reliable and available.",
       "Tune and optimise database queries and server-side logic to improve system responsiveness.",
-      "Advocate for solid coding practices and agile ways of working across development teams.",
     ],
     focus: [
-      "API Integrations",
-      "Telecom Workflows",
-      "Activation Systems",
-      "External Platforms",
-      "Integration Troubleshooting",
-      "System Design",
-      "Operational Tooling",
-      "Production Investigation",
-      "Data Analysis",
+      "ASP.NET",
+      "Enterprise Portals",
+      "Workflow Automation",
+      "Camunda",
+      "System Integration",
+      "HR & Compliance Systems",
+      "Application Architecture",
+      "Mentoring",
     ],
   },
   {
@@ -55,7 +98,8 @@ export const roles: Role[] = [
     title: "Programmer",
     company: "Integrated Solutions for Business · 2P",
     period: "2021 — 2024",
-    track: "Software Engineering",
+    phase: "Healthcare Technology",
+    track: "Full-Stack Application Development",
     summary:
       "Full-stack application development in the Microsoft/.NET ecosystem — building and maintaining web applications end to end, from interface to database.",
     highlights: [
@@ -76,6 +120,20 @@ export const roles: Role[] = [
     ],
   },
 ];
+
+/** Ordered phase labels, used to group the timeline. */
+export const phases = [
+  {
+    id: "telecom",
+    label: "Telecom Technology",
+    note: "Telecom platforms, activation, APIs and enterprise integration.",
+  },
+  {
+    id: "healthcare",
+    label: "Healthcare Technology",
+    note: "Enterprise healthcare applications, internal portals, integrations and workflow automation.",
+  },
+] as const;
 
 export const education = [
   {

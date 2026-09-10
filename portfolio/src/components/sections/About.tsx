@@ -1,6 +1,7 @@
 import { MapPin, Languages } from "lucide-react";
 
 import { philosophy, profile } from "@/data/profile";
+import { CareerProgression } from "@/components/diagrams/CareerProgression";
 import { certifications, education } from "@/data/experience";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -35,6 +36,11 @@ export function About() {
             <p className="text-[1.0625rem] leading-relaxed text-ink">
               {profile.about.closing}
             </p>
+          </Reveal>
+
+          <Reveal delay={200} className="mt-12">
+            <p className="label-mono mb-5">How the work has progressed</p>
+            <CareerProgression />
           </Reveal>
         </div>
 

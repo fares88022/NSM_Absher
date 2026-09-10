@@ -20,8 +20,9 @@ to change the site — no component needs to be modified.
 | `src/data/profile.ts`    | Name, titles, hero copy, about copy, links, philosophy, exploration cards |
 | `src/data/experience.ts` | Timeline roles, education, certifications                                |
 | `src/data/skills.ts`     | Skill groups, and the layers of the "How I think about systems" map      |
-| `src/data/projects.ts`   | Case studies, including each project's architecture diagram              |
+| `src/data/projects.ts`   | Case studies, their collection, filter domains, tier and architecture    |
 | `src/data/playground.ts` | Playground projects, hexapod leg labels, kinematics chain                |
+| `src/data/workflow.ts`   | The conceptual BPMN workflow shown on the automation case study          |
 
 ### Before deploying
 
@@ -93,7 +94,14 @@ src/
   from the CV verbatim. Case studies are written generically: no credentials,
   production URLs, internal hostnames, customer or subscriber data, or
   proprietary API specifications. The SQL preview uses fictional sample rows.
-  No business metrics are claimed.
+  The single figure quoted anywhere — 30+ automated workflows — was supplied
+  directly. The BPMN workflow on the automation case study is labelled on the
+  page as conceptual and is not a real company process.
+
+  The current position's employer has not been supplied, so the timeline
+  renders that role without one rather than guessing. `src/data/experience.ts`
+  documents the one inference made: the previous role's end date is closed at
+  2026 because the current position starts in February 2026.
 
 ## Checks run against this build
 

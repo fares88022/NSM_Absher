@@ -42,6 +42,12 @@ export function Hero() {
               </p>
             </Reveal>
 
+            <Reveal delay={200}>
+              <p className="mono mt-5 text-[0.6875rem] leading-relaxed tracking-[0.08em] text-faint">
+                {profile.specializationLine}
+              </p>
+            </Reveal>
+
             <Reveal delay={240}>
               <div className="mt-9 flex flex-wrap items-center gap-3">
                 <Link
@@ -55,10 +61,10 @@ export function Hero() {
                   />
                 </Link>
                 <Link
-                  href="#about"
+                  href="#experience"
                   className="inline-flex items-center gap-2 rounded-lg border border-line px-5 py-3 text-[0.875rem] text-muted transition-colors duration-200 hover:border-line-strong hover:text-ink"
                 >
-                  About me
+                  My experience
                 </Link>
               </div>
             </Reveal>

@@ -9,7 +9,7 @@ export function Skills() {
   return (
     <Section id="skills" aria-label="Skills">
       <SectionHeading
-        index="05"
+        index="06"
         label="Skills"
         title="Organised by what it is for, not by how good I claim to be"
         description="No percentage bars. A number next to a technology tells a reader nothing they can act on."

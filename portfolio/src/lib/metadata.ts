@@ -3,7 +3,7 @@ import { profile } from "@/data/profile";
 
 export const siteTitle = `${profile.name} | ${profile.title}`;
 export const siteDescription =
-  "Software engineer based in Riyadh specializing in .NET development, APIs, enterprise integrations, telecom systems, automation, and technical problem solving.";
+  "Application & Web Development Specialist based in Riyadh, working across enterprise applications, .NET development, APIs, system integration, telecom platforms, healthcare systems, and workflow automation.";
 
 export function buildMetadata({
   title,
@@ -48,6 +48,12 @@ export function personJsonLd() {
     "@type": "Person",
     name: profile.name,
     jobTitle: profile.title,
+    // The current position sits inside a broader professional identity.
+    hasOccupation: {
+      "@type": "Occupation",
+      name: profile.title,
+      occupationalCategory: profile.discipline,
+    },
     email: `mailto:${profile.email}`,
     url: profile.siteUrl,
     description: siteDescription,
@@ -63,11 +69,15 @@ export function personJsonLd() {
       "ASP.NET",
       "REST APIs",
       "SOAP APIs",
+      "Enterprise Applications",
       "Enterprise Integration",
       "Telecom Systems",
+      "Healthcare Applications",
+      "Workflow Automation",
+      "Camunda",
+      "BPMN",
       "SQL",
       "Linux",
-      "Automation",
     ],
     alumniOf: {
       "@type": "CollegeOrUniversity",

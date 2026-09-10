@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { getProject, projects } from "@/data/projects";
 import { ProjectArchitecture } from "@/components/diagrams/ProjectArchitecture";
-import { SqlPreview } from "@/components/diagrams/SqlPreview";
+import { WorkflowDiagram } from "@/components/diagrams/WorkflowDiagram";
 import { TechnologyBadge } from "@/components/TechnologyBadge";
 import { Reveal } from "@/components/Reveal";
 import { ContactCTA } from "@/components/ContactCTA";
@@ -21,11 +21,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
-  if (!project)
+  if (!project) {
     return buildMetadata({
       title: "Case study not found",
       path: `/projects/${slug}`,
     });
+  }
 
   return buildMetadata({
     title: project.name,
@@ -54,6 +55,33 @@ function Block({
   );
 }
 
+function Bullets({
+  items,
+  tone = "accent",
+}: {
+  items: string[];
+  tone?: "accent" | "muted";
+}) {
+  return (
+    <ul className="space-y-3">
+      {items.map((item) => (
+        <li
+          key={item}
+          className="flex gap-3 text-[0.9375rem] leading-relaxed text-muted"
+        >
+          <span
+            aria-hidden
+            className={`mt-[0.55rem] h-1 w-1 shrink-0 rounded-full ${
+              tone === "accent" ? "bg-accent" : "bg-white/25"
+            }`}
+          />
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default async function ProjectPage({ params }: Params) {
   const { slug } = await params;
   const project = getProject(slug);
@@ -61,6 +89,9 @@ export default async function ProjectPage({ params }: Params) {
 
   const index = projects.findIndex((entry) => entry.slug === project.slug);
   const next = projects[(index + 1) % projects.length];
+  const related = (project.related ?? [])
+    .map((relatedSlug) => getProject(relatedSlug))
+    .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -79,7 +110,7 @@ export default async function ProjectPage({ params }: Params) {
         <header className="relative overflow-hidden border-b border-line pt-32 pb-14 sm:pt-36">
           <div
             aria-hidden
-            className="grid-backdrop fade-edges pointer-events-none absolute inset-0 opacity-70"
+            className="grid-backdrop fade-edges pointer-events-none absolute inset-0"
           />
           <div className="shell relative">
             <Reveal>
@@ -92,15 +123,36 @@ export default async function ProjectPage({ params }: Params) {
               </Link>
             </Reveal>
             <Reveal delay={60}>
-              <p className="label-mono mt-8">{project.category}</p>
+              <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2">
+                <p className="label-mono">{project.category}</p>
+                {project.org && (
+                  <span className="mono rounded border border-line px-1.5 py-0.5 text-[0.625rem] tracking-wide text-faint">
+                    {project.org}
+                  </span>
+                )}
+              </div>
               <h1 className="mt-4 max-w-3xl text-[2rem] font-semibold leading-[1.1] tracking-[-0.03em] text-ink sm:text-[2.75rem]">
                 {project.name}
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted">
-                {project.tagline}
+                {project.summary}
               </p>
             </Reveal>
-            <Reveal delay={120} className="mt-8 flex flex-wrap gap-1.5">
+
+            {project.scale && (
+              <Reveal delay={100}>
+                <div className="mt-8 inline-flex items-baseline gap-4 rounded-xl border border-accent-line bg-accent-soft px-6 py-4">
+                  <span className="text-4xl font-semibold tracking-[-0.03em] text-accent sm:text-5xl">
+                    {project.scale.value}
+                  </span>
+                  <span className="text-[0.9375rem] text-muted">
+                    {project.scale.label}
+                  </span>
+                </div>
+              </Reveal>
+            )}
+
+            <Reveal delay={140} className="mt-8 flex flex-wrap gap-1.5">
               {project.technologies.map((tech) => (
                 <TechnologyBadge key={tech}>{tech}</TechnologyBadge>
               ))}
@@ -114,7 +166,7 @@ export default async function ProjectPage({ params }: Params) {
               <Reveal as="section">
                 <p className="label-mono">Overview</p>
                 <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink">
-                  {project.summary}
+                  {project.overview}
                 </p>
               </Reveal>
 
@@ -124,22 +176,11 @@ export default async function ProjectPage({ params }: Params) {
                 </p>
               </Block>
 
-              <Block label="Constraints" title="What could not be changed">
-                <ul className="space-y-3">
-                  {project.constraints.map((constraint) => (
-                    <li
-                      key={constraint}
-                      className="flex gap-3 text-[0.9375rem] leading-relaxed text-muted"
-                    >
-                      <span
-                        aria-hidden
-                        className="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-accent"
-                      />
-                      {constraint}
-                    </li>
-                  ))}
-                </ul>
-              </Block>
+              {project.constraints && (
+                <Block label="Constraints" title="What could not be changed">
+                  <Bullets items={project.constraints} />
+                </Block>
+              )}
 
               <Block label="Engineering approach" title="How it was built">
                 <ol className="space-y-4">
@@ -156,45 +197,39 @@ export default async function ProjectPage({ params }: Params) {
                 </ol>
               </Block>
 
-              <Block label="Challenges" title={project.challenge.title}>
-                <p className="text-[0.9375rem] leading-relaxed text-muted">
-                  {project.challenge.body}
-                </p>
-              </Block>
-
-              <Block label="Solution" title="What resolved it">
-                <p className="text-[0.9375rem] leading-relaxed text-muted">
-                  {project.solution}
-                </p>
-              </Block>
-
-              {project.slug === "billing-data-investigation" && (
-                <Reveal as="section" className="border-t border-line pt-10">
-                  <p className="label-mono">Illustrative query</p>
-                  <p className="mt-3 mb-6 max-w-xl text-[0.875rem] leading-relaxed text-faint">
-                    Sample data written for this page. No real account,
-                    subscriber or customer record appears anywhere on this site.
+              {project.challenge && (
+                <Block label="Challenges" title={project.challenge.title}>
+                  <p className="text-[0.9375rem] leading-relaxed text-muted">
+                    {project.challenge.body}
                   </p>
-                  <SqlPreview />
+                </Block>
+              )}
+
+              {project.solution && (
+                <Block label="Solution" title="What resolved it">
+                  <p className="text-[0.9375rem] leading-relaxed text-muted">
+                    {project.solution}
+                  </p>
+                </Block>
+              )}
+
+              {project.slug === "enterprise-workflow-automation" && (
+                <Reveal as="section" className="border-t border-line pt-10">
+                  <p className="label-mono">Workflow shape</p>
+                  <h2 className="mt-3 text-xl font-semibold tracking-[-0.015em] text-ink sm:text-2xl">
+                    What an automated process looks like
+                  </h2>
+                  <div className="mt-6">
+                    <WorkflowDiagram />
+                  </div>
                 </Reveal>
               )}
 
-              <Block label="What I learned" title="Takeaways">
-                <ul className="space-y-3">
-                  {project.learned.map((lesson) => (
-                    <li
-                      key={lesson}
-                      className="flex gap-3 text-[0.9375rem] leading-relaxed text-muted"
-                    >
-                      <span
-                        aria-hidden
-                        className="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-white/25"
-                      />
-                      {lesson}
-                    </li>
-                  ))}
-                </ul>
-              </Block>
+              {project.learned && (
+                <Block label="What I learned" title="Takeaways">
+                  <Bullets items={project.learned} tone="muted" />
+                </Block>
+              )}
             </div>
 
             <aside className="flex flex-col gap-6 lg:sticky lg:top-28 lg:self-start">
@@ -231,6 +266,28 @@ export default async function ProjectPage({ params }: Params) {
                   ))}
                 </ul>
               </div>
+
+              {related.length > 0 && (
+                <div className="rounded-xl border border-line bg-card p-6">
+                  <p className="label-mono">Related work</p>
+                  <ul className="mt-4 space-y-3">
+                    {related.map((entry) => (
+                      <li key={entry.slug}>
+                        <Link
+                          href={`/projects/${entry.slug}`}
+                          className="group flex items-baseline gap-2 text-[0.875rem] leading-snug text-muted transition-colors duration-200 hover:text-ink"
+                        >
+                          <ArrowRight
+                            aria-hidden
+                            className="mt-1 h-3 w-3 shrink-0 text-accent transition-transform duration-300 group-hover:translate-x-0.5"
+                          />
+                          {entry.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </aside>
           </div>
 

@@ -8,8 +8,8 @@ export function Experience() {
       <SectionHeading
         index="02"
         label="Experience"
-        title="From application development to systems that span organisations"
-        description="Two tracks, one direction: starting inside the application and steadily working outward towards the systems it depends on."
+        title="From healthcare applications to telecom platforms"
+        description="Two environments, one direction: starting inside the application and steadily working outward towards the systems, integrations and processes it depends on."
       />
       <div className="mt-14">
         <ExperienceTimeline />

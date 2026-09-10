@@ -5,6 +5,7 @@ import { ArrowLeft, Languages, MapPin } from "lucide-react";
 import { philosophy, profile } from "@/data/profile";
 import { certifications, education } from "@/data/experience";
 import { ExperienceTimeline } from "@/components/ExperienceTimeline";
+import { CareerProgression } from "@/components/diagrams/CareerProgression";
 import { Reveal } from "@/components/Reveal";
 import { ContactCTA } from "@/components/ContactCTA";
 import { buildMetadata } from "@/lib/metadata";
@@ -12,7 +13,7 @@ import { buildMetadata } from "@/lib/metadata";
 export const metadata: Metadata = buildMetadata({
   title: "About",
   description:
-    "Faris Alotaibi is a software engineer in Riyadh working across full-stack .NET development, APIs, enterprise and telecom integrations, data, and Linux infrastructure.",
+    "Faris Alotaibi is an Application & Web Development Specialist in Riyadh working across enterprise applications, .NET development, APIs, healthcare and telecom systems, integration, and workflow automation.",
   path: "/about",
 });
 
@@ -57,6 +58,10 @@ export default function AboutPage() {
             <p className="border-l-2 border-accent-line pl-5 text-[1.0625rem] leading-relaxed text-ink">
               {profile.about.closing}
             </p>
+            <div className="pt-6">
+              <p className="label-mono mb-5">How the work has progressed</p>
+              <CareerProgression />
+            </div>
           </Reveal>
 
           <Reveal delay={100}>

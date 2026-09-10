@@ -20,13 +20,25 @@ export type Social = {
 export const profile = {
   name: "Faris Alotaibi",
   shortName: "Faris",
-  title: "Software Engineer",
+
+  /** Current position. Drives the hero, footer, SEO metadata and JSON-LD. */
+  title: "Application & Web Development Specialist",
+  titleSince: "February 2026",
+
+  /** The broader professional identity the current position sits inside. */
+  discipline: "Software Engineer",
+
   positioning:
-    "Full-Stack .NET · APIs · System Integration · Telecom · Automation",
-  heroLabel: "Software Engineer · Riyadh, Saudi Arabia",
-  heroHeadline: "I build systems that connect, automate, and scale.",
+    "Enterprise Applications · .NET · APIs · System Integration · Telecom · Automation",
+  specializationLine:
+    ".NET · Enterprise Applications · APIs · Integration · Automation · Telecom",
+
+  heroLabel: "Application & Web Development Specialist · Riyadh, Saudi Arabia",
+  heroHeadline:
+    "I build applications, integrations, and systems that solve real operational problems.",
   heroDescription:
-    "I work across full-stack development, backend services, APIs, enterprise integrations, data, infrastructure, automation, and emerging technology.",
+    "I'm Faris Alotaibi, an Application & Web Development Specialist working across enterprise applications, .NET development, APIs, system integration, telecom platforms, workflow automation, and technical solution design.",
+
   status: "Building, learning & experimenting",
   location: "Riyadh, Saudi Arabia",
   languages: ["Arabic", "English"],
@@ -41,13 +53,59 @@ export const profile = {
   about: {
     heading: "Beyond the code",
     paragraphs: [
-      "I started in application development — building web applications in the Microsoft/.NET ecosystem and learning what it takes to keep them fast, secure and maintainable once real people depend on them.",
-      "Over time my work expanded outward. Full-stack engineering led to APIs, APIs led to integrations, and integrations led to everything sitting behind them: enterprise platforms, telecom workflows, large operational datasets, and the Linux infrastructure the whole thing runs on.",
-      "What I enjoy most is the part where the layers meet. Tracing a request from a browser, through an API, across an integration boundary, into a database, and back out again — and understanding why the system behaves the way it does rather than only where the code broke.",
-      "That means I spend as much time reading logs, query plans, network behaviour and third-party API contracts as I do writing application code. Ambiguous operational problems are usually the most interesting ones: they rarely arrive with a specification attached.",
+      "My work has run through two environments, and the second was built on the first. It started in healthcare technology: enterprise applications, internal portals, HR and compliance systems, medical-centre services, external integrations, and the workflow automation that tied them together.",
+      "That work was rarely about a single screen. A sick-leave request crosses an internal portal, an application service, an integration layer and an external service before anyone sees a result — so the interesting engineering sat in how those pieces agreed with each other, and in the approval chains, roles, exceptions and failure paths behind them.",
+      "Since February 2026, as an Application & Web Development Specialist, that has carried into telecom: activation platforms, SIM and eSIM workflows, subscriber management, AAA and IPv6 integration, delivery orchestration, regulatory requirements, and the APIs and internal platforms holding them together.",
+      "The constant across both is the same instinct — understand the whole system before changing part of it, and design for how the process actually runs rather than how the diagram says it should.",
     ],
     closing:
       "I'm most interested in the problems where software, infrastructure, data, and real-world operations meet.",
+  },
+
+  /**
+   * The career arc, rendered as a progression strip. Each step is a capability
+   * that carried into the next rather than a job title.
+   */
+  progression: [
+    { id: "healthcare", label: "Healthcare Applications" },
+    { id: "portals", label: "Enterprise Portals" },
+    { id: "automation", label: "Workflow Automation" },
+    { id: "integration", label: "System Integration" },
+    { id: "telecom", label: "Telecom Platforms" },
+    { id: "api", label: "API & Solution Engineering" },
+  ],
+
+  /** Breadth summary for the healthcare-era overview section. */
+  healthcareOverview: {
+    heading: "Building software around real business processes",
+    body: "My healthcare technology experience involved more than building individual web pages. I worked on internal platforms, external integrations, HR applications, medical-centre services, compliance systems, and workflow automation designed around real organizational processes.",
+    groups: [
+      {
+        id: "healthcare",
+        label: "Healthcare",
+        items: [
+          "Medical Center",
+          "Sick Leave",
+          "Water Quality",
+          "Appointments",
+        ],
+      },
+      {
+        id: "enterprise",
+        label: "Enterprise",
+        items: ["HR", "Compliance", "Internal Portals"],
+      },
+      {
+        id: "automation",
+        label: "Automation",
+        items: ["30+ Camunda Workflows"],
+      },
+      {
+        id: "integration",
+        label: "Integration",
+        items: ["External Services"],
+      },
+    ],
   },
 
   personal: {

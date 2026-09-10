@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
-import { projects } from "@/data/projects";
-import { ProjectCard } from "@/components/ProjectCard";
+import { ProjectExplorer } from "@/components/ProjectExplorer";
 import { Reveal } from "@/components/Reveal";
 import { ContactCTA } from "@/components/ContactCTA";
 import { buildMetadata } from "@/lib/metadata";
@@ -11,7 +10,7 @@ import { buildMetadata } from "@/lib/metadata";
 export const metadata: Metadata = buildMetadata({
   title: "Case Studies",
   description:
-    "Engineering case studies covering telecom activation and integration, API gateways, operational tooling, enterprise data investigation, and Linux deployment of .NET services.",
+    "Engineering case studies covering telecom activation and integration, SIM and eSIM workflows, enterprise healthcare portals, HR and compliance systems, and Camunda workflow automation.",
   path: "/projects",
 });
 
@@ -40,22 +39,18 @@ export default function ProjectsPage() {
           </Reveal>
           <Reveal delay={120}>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted">
-              Each of these is written as an engineering case study: the
-              problem, the constraints, the approach, and what it took to make
-              it work. Client systems, data and specifications stay private
-              throughout.
+              Enterprise applications, healthcare portals, workflow automation,
+              telecom platforms, APIs and integrations — each written as an
+              engineering case study. Client systems, data and specifications
+              stay private throughout.
             </p>
           </Reveal>
         </div>
       </section>
 
-      <section aria-label="Case studies" className="py-16 sm:py-20">
-        <div className="shell flex flex-col gap-6">
-          {projects.map((project, index) => (
-            <Reveal key={project.slug} delay={Math.min(index, 3) * 60}>
-              <ProjectCard project={project} index={index} />
-            </Reveal>
-          ))}
+      <section aria-label="All work" className="py-14 sm:py-16">
+        <div className="shell">
+          <ProjectExplorer />
         </div>
       </section>
 

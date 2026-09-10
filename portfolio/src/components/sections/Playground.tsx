@@ -17,7 +17,7 @@ export function Playground() {
       className="bg-surface/30"
     >
       <SectionHeading
-        index="04"
+        index="05"
         label="Engineering playground"
         title="Things I build because I want to understand how they work"
         description="Not production systems, and not claimed expertise — this is where the learning happens before it becomes useful anywhere else."

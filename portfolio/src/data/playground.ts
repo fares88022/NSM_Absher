@@ -7,6 +7,8 @@ export type PlaygroundProject = {
   id: string;
   name: string;
   kind: "hardware" | "software";
+  /** Filter facets, shared with the professional projects. */
+  domains: ("ROBOTICS" | "AI")[];
   status: string;
   description: string;
   technologies: string[];
@@ -18,6 +20,7 @@ export const playground: PlaygroundProject[] = [
     id: "hexapod",
     name: "Six-Legged Robot",
     kind: "hardware",
+    domains: ["ROBOTICS"],
     status: "Ongoing experiment",
     description:
       "Experimenting with robotics, servo control, inverse kinematics, camera systems, networking, and Raspberry Pi.",
@@ -39,6 +42,7 @@ export const playground: PlaygroundProject[] = [
     id: "ai-lab",
     name: "AI & Automation Lab",
     kind: "software",
+    domains: ["AI"],
     status: "Active exploration",
     description:
       "Exploring how modern AI models and automation tools can accelerate development, research, system analysis, and engineering workflows.",
@@ -54,6 +58,21 @@ export const playground: PlaygroundProject[] = [
       "Most of the value so far has been in narrowing search space, not in generating finished code.",
       "Running models locally makes the hardware and memory trade-offs concrete instead of abstract.",
       "An agent is only as useful as the tools and boundaries you give it.",
+    ],
+  },
+  {
+    id: "local-ai",
+    name: "Local AI Experimentation",
+    kind: "software",
+    domains: ["AI"],
+    status: "Ongoing experiment",
+    description:
+      "Running capable models on my own hardware to understand what the trade-offs actually are, rather than reading about them.",
+    technologies: ["Local AI", "LLMs", "Python", "Linux", "Hardware"],
+    notes: [
+      "Memory is the constraint that decides everything else about which model you can run.",
+      "Quantisation is a quality decision disguised as a storage decision.",
+      "Owning the whole stack makes the cost of each layer obvious in a way an API call never does.",
     ],
   },
 ];
